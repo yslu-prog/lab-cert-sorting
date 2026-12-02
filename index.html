@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>產品上市認證導覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal reference the team scans and clicks through
+   IDEA an architect's site plan: one map, every route labelled, stamps where Applus+ can sign
+   PICTURE the mind map of five questions, clickable, driving the selector and the cases
+   COLOUR white ground, black ink, concrete planes; blue for payment, brick for security, yellow stamp for Applus+
+   TYPE Hanken Grotesk + Noto Sans TC
+   LAYOUT map left with explainer panel right on laptop; stacked on phone, map scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#ececea);--muted:light-dark(#55554f,#a8a8a2);--plane:light-dark(#efefec,#252523);--line:light-dark(#d8d8d4,#3b3b38);--pay:light-dark(#2340a8,#93a9ff);--sec:light-dark(#b8400c,#ff9a6b);--reg:light-dark(#5f5f5a,#b8b8b1);--hi:#ffe600;--warnbg:light-dark(#fff1cc,#3b3014);--warn:light-dark(#7a5200,#f3c66e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;font-weight:700}
+h3{font-size:17px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 10px}
+.lede{color:var(--muted);max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted);margin-top:10px;align-items:center}
+.ap{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;background:var(--hi);color:#111;white-space:nowrap;vertical-align:1px}
+.ck{display:inline-block;font-size:12px;padding:1px 7px;border-radius:3px;background:var(--warnbg);color:var(--warn);white-space:nowrap;vertical-align:1px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:8px max(4vw,16px)}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--plane)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav .sep{width:1px;background:var(--line);margin:6px 6px}
+.view[hidden]{display:none}
+.ov{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.mapbox{background:var(--plane);border-radius:10px;padding:12px;overflow-x:auto}
+.mapbox svg{display:block;width:100%;min-width:620px;height:auto}
+.mm-line{fill:none;stroke:var(--line);stroke-width:1.2}
+.mm-c rect{fill:var(--ink)}
+.mm-c text{fill:var(--bg);font-weight:700;font-size:15px}
+.mm-b rect{fill:var(--bg);stroke-width:2}
+.mm-b text{font-weight:700;font-size:15px;fill:var(--ink)}
+.mm-l{cursor:pointer}
+.mm-l rect{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.mm-l text{font-size:13px;fill:var(--ink)}
+.mm-l:hover rect,.mm-l:focus rect{stroke:var(--ink)}
+.mm-l.on rect{fill:var(--ink)}
+.mm-l.on text{fill:var(--bg)}
+.mm-l:focus{outline:none}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;position:sticky;top:76px}
+.panel .k{font-size:13px;color:var(--muted);margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-weight:500;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--plane)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.pill:focus-within,.mm-l:focus-visible rect{outline:3px solid var(--pay);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px}
+.case-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:left;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.case-card:hover{border-color:var(--ink)}
+.case-card b{display:block;font-size:16px}
+.case-card span{color:var(--muted);font-size:14px}
+.lab{font-size:14px;color:var(--muted);margin:0}
+.pill{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;font-size:14px;cursor:pointer;user-select:none}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.dim{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:8px 0 22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--bg)}
+.card h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 4px}
+.it{font-size:14px;line-height:1.5;padding:8px 0;border-top:1px solid var(--line)}
+.it:first-of-type{border-top:none}
+.it .t1{font-weight:500}
+.it .t2{color:var(--muted);display:block}
+.it .who{display:block;font-size:13px;color:var(--pay)}
+.muted{color:var(--muted);font-size:14px}
+.hint{background:var(--plane);border-radius:8px;padding:12px 14px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 22px}
+.trk{border-radius:10px;padding:14px 16px;border:1px solid var(--line);border-top-width:4px}
+.st{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.st:first-of-type{border-top:none}
+.n{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--plane);color:var(--muted)}
+.notes{background:var(--plane);border-radius:10px;padding:14px 18px;margin:0 0 18px}
+.notes li{margin:4px 0}
+details.src{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+details.src summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.src ul{columns:2 320px;padding-left:18px;font-size:14px}
+.src a{color:var(--pay);overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:13px}
+@media(max-width:900px){.ov{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media (prefers-reduced-motion:no-preference){.view{animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>產品上市認證導覽</h1>
+<p class="lede">從五個問題看懂一個產品要賣到歐盟、美國、中國、台灣需要哪些測試、標章和發證者，並用刷卡機與三種醫療器材當實例。內部版，依 2026 年 12 月 1 日查證的官方來源整理。</p>
+<div class="legend"><span><span class="ap">Applus+</span> Applus+ 集團有相關資格</span><span><span class="ck">需確認</span> 官方來源未能逐案確認</span><span><span class="sw" style="background:var(--pay)"></span>支付</span><span><span class="sw" style="background:var(--sec)"></span>資安</span><span><span class="sw" style="background:var(--reg)"></span>安規與法規</span></div>
+</div></header>
+<nav aria-label="頁面切換"><div class="wrap">
+<a href="#overview" data-v="overview">總覽心智圖</a>
+<a href="#selector" data-v="selector">認證選擇器</a>
+<span class="sep" aria-hidden="true"></span>
+<a href="#case-pos" data-v="case-pos">刷卡機</a>
+<a href="#case-monitor" data-v="case-monitor">病患監測器</a>
+<a href="#case-bp" data-v="case-bp">居家血壓計</a>
+<a href="#case-samd" data-v="case-samd">醫療軟體</a>
+</div></nav>
+
+<main>
+<section class="view band" id="v-overview"><div class="wrap">
+<div class="ov">
+<div><div class="mapbox"><svg id="mm" role="img" aria-label="產品上市認證心智圖：測什麼、上市後、誰來做、怎麼證明、賣到哪"></svg></div>
+<p class="muted" style="margin-top:8px">點任何一格看說明；手機上可左右滑動心智圖。</p></div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+<h2 style="margin-top:28px">四個實例</h2>
+<p class="lede">同一套邏輯套在不同產品上，差別在哪一條軌道最重。</p>
+<div class="cases" id="caselist"></div>
+</div></section>
+
+<section class="view band" id="v-selector" hidden><div class="wrap">
+<h2>認證選擇器</h2>
+<p class="lede">選產品品項、功能和市場，下方列出要做的測試、要拿的標章，以及由誰發證或判定。</p>
+<div id="relcase"></div>
+<p class="lab">1. 產品品項</p>
+<div class="row" id="cats"></div>
+<p class="lab">2. 產品功能</p>
+<div class="row" id="feats"></div>
+<p class="lab">3. 要賣的市場</p>
+<div class="row" id="mkts"></div>
+<p class="lab">核心測試：做一次，各國共用</p>
+<div class="grid" id="core"></div>
+<p class="lab">各市場還要另外拿的（藍字為發證或判定者）</p>
+<div class="grid" id="mk"></div>
+<div class="row"><button class="btn" id="reset">回到預設（刷卡機）</button></div>
+</div></section>
+
+<section class="view band" id="v-case" hidden><div class="wrap" id="casebody"></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>本頁為內部學習用整理，不是法規判定。實際案件需依產品細節（分類、功率、頻段、使用場所）由主管機關、公告機構或實驗室確認。標示「需確認」的項目對外使用前必須先查證。</p>
+<details class="src"><summary>官方與一手來源</summary><ul id="srclist"></ul></details>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flag=f=>(f&&f.includes('a')?' <span class="ap">Applus+</span>':'')+(f&&f.includes('c')?' <span class="ck">需確認</span>':'');
+const item=x=>'<div class="it"><span class="t1">'+esc(x[0])+'</span>'+flag(x[3])+(x[1]?'<span class="t2">'+esc(x[1])+'</span>':'')+(x[2]?'<span class="who">'+esc(x[2])+'</span>':'')+'</div>';
+const card=(col,t,items)=>'<div class="card"><h3><span class="sw" style="background:'+col+'"></span>'+esc(t)+'</h3>'+(items.length?items.map(item).join(''):'<div class="muted">不需要</div>')+'</div>';
+
+const CATS={ite:['資訊影音通訊','IEC 62368-1',1],home:['家電','IEC 60335',1],light:['燈具','IEC 60598',0],lab:['量測與實驗室','IEC 61010',1],tool:['電動工具','IEC 62841',0],ev:['充電樁','IEC 61851',0],toy:['電動玩具','IEC 62115',0],med:['醫療電子設備','IEC 60601-1',1],samd:['醫療軟體（SaMD）','IEC 62304',0]};
+const FEATS={sr:'短距無線（Wi-Fi、藍牙、NFC）',cell:'行動網路（4G、5G）',bat:'鋰電池',pay:'刷卡支付',net:'聯網'};
+const MKTS={eu:'歐盟',us:'美國',cn:'中國',tw:'台灣'};
+const DEF={cat:'ite',feat:['sr','cell','bat','pay','net'],mkt:['eu','us','cn','tw']};
+let S=JSON.parse(JSON.stringify(DEF));
+
+function build(c,f){
+const med=c==='med',sw=c==='samd',k=CATS[c],h=x=>f.includes(x)&&!(sw&&x!=='net')&&!(med&&x==='pay'),rf=h('sr')||h('cell');
+let s,o,p=[],z=[];
+if(sw){s=[['IEC 62304','醫療軟體生命週期'],['IEC 82304-1','健康軟體產品安全'],['ISO 14971','醫療器材風險管理']];o=[['IEC 62366-1','可用性工程']];}
+else{s=[[k[1],k[0]+'的安規標準','ISO 17025 實驗室測試',med?'a':''],[k[2]?'CB 體系（Applus+ 集團有 NCB）':'CB 體系','CB 報告可轉換多數會員國','NCB（國家認證機構）',k[2]?'a':'c']];
+ if(med){s.push(['IEC 60601-1-2','醫療器材 EMC']);s.push(['ISO 14971','醫療器材風險管理']);}
+ if(h('bat')){s.push(['IEC 62133','鋰電池安全']);s.push(['UN 38.3','鋰電池運輸測試']);}
+ o=[[med?'EMC 依 IEC 60601-1-2':'EMC 電磁相容','不干擾、也不被干擾']];
+ if(h('sr'))o.push(['短距無線射頻','Wi-Fi、藍牙、NFC']);
+ if(h('cell'))o.push(['行動網路射頻','4G、5G']);
+ if(h('pay')&&!med)p=[['EMVCo L1','讀卡硬體','EMVCo 核准函','a'],['EMVCo L2','支付核心軟體','EMVCo 核准函','a'],['PCI PTS POI','PIN 防竄改與加密','PCI 認可實驗室評估，PCI SSC 列入核准清單','a'],['卡組織 L3','與收單銀行一起測','各卡組織；Applus+ 有 Visa、AmEx、Discover 認可','a']];}
+if(h('net')||sw){z.push(['資安風險評估',(med||sw)?'醫療器材資安基礎':'CRA、RED 與各國共用基礎']);
+ if(med||sw)z.push(['IEC 81001-5-1','健康軟體資安開發流程']);
+ if(med||sw)z.push(['SBOM 與漏洞處理','美國 524B 與 MDR 都要求']);
+ if(h('pay')&&!med&&!sw)z.push(['與 PCI PTS 重疊','防竄改、加密可共用證據']);}
+const M={eu:[],us:[],cn:[],tw:[]};
+if(sw)M.eu.push(['CE（MDR Rule 11）','提供診斷或治療決策資訊者多為 IIa 以上','IIa 以上需公告機構（Applus+ 為 MDR NB 2764、3121）','a']);
+else if(med)M.eu.push(['CE（MDR）','依 Annex VIII 分級','一般第一級可自我宣告；IIa 以上需公告機構（Applus+ 為 MDR NB 2764、3121）','a']);
+else if(c==='tool')M.eu.push(['CE（機械指令）','2027/1/20 起改機械法規','一般機械自我宣告；附件 IV 機械未完整套用標準需 NB']);
+else if(c==='toy')M.eu.push(['CE（玩具安全指令）','不是低電壓指令','完整套用調和標準可自我宣告，否則需 NB 型式檢驗']);
+else if(!rf)M.eu.push(['CE（LVD + EMC）','低電壓與電磁相容','製造商自我宣告（LVD 沒有 NB 程序）']);
+if(rf)M.eu.push(['CE（RED）',(med||c==='tool'||c==='toy')?'無線部分，並行':'含安規與 EMC','完整套用調和標準可自我宣告；否則需 NB（Applus+ 為 RED NB 0370）','a']);
+if((c==='tool'||c==='toy')&&!rf)M.eu.push(['EMC 指令','非無線產品另需','製造商自我宣告']);
+if(!sw)M.eu.push(['RoHS','有害物質限制','製造商自我宣告（只有模組 A）']);
+if(c==='light')M.eu.push(['生態設計','燈具能效要求','製造商自我宣告']);
+if(h('bat')&&!sw)M.eu.push(['歐盟電池法規','2023/1542','多數條文可自我宣告；部分條文需第三方模組']);
+if(med||sw){if(h('net')||sw)M.eu.push(['MDR 資安要求','Annex I 17.2、17.4；指引 MDCG 2019-16','併入 MDR 符合性評估']);M.eu.push(['CRA、RED 資安不適用','醫療器材由 MDR 管','']);}
+else{if(rf&&h('net'))M.eu.push(['RED 資安 EN 18031','2027/12 由 CRA 取代','部分套用標準時需 NB']);
+ if(h('net'))M.eu.push(h('pay')?['CRA 關鍵產品','通報已生效，2027/12 全面適用','歐盟資安認證；未強制前走 B+C 或 H 模組，皆需第三方','c']:['CRA','通報已生效，2027/12 全面適用','一般產品可自我宣告（模組 A）']);}
+if(h('pay')&&!med&&!sw){M.eu.push(['德國、英國 Common Criteria','終端安全評估','Applus+ 提供 PCI 與 CC 一站式評估','a']);M.eu.push(['其他國家本地支付方案','依國家而定','當地支付組織','c']);}
+M.eu.push(['授權代表或進口商','非歐盟製造商需安排','製造商安排']);
+if(med||sw){M.us.push(['FDA 上市前審查',sw?'依軟體風險：510(k)、De Novo 或 PMA':'多數第一級免 510(k)；多數第二級 510(k)；第三級 PMA','FDA']);
+ if(h('net')||sw)M.us.push(['FDA 524B 網路設備','含軟體、能以任何方式連網者適用','送審須附 SBOM、上市後漏洞計畫']);}
+if(!sw){M.us.push(rf?['FCC 認證','無線發射設備','TCB（FCC 認可的認證機構）','a']:['FCC SDoC','非無線電子設備','自我宣告，責任方須在美國']);
+ M.us.push(['NRTL 安規','工作場所用品依 OSHA 要求；居家多為通路要求','NRTL（如 UL、ETL）']);}
+if(c==='toy')M.us.push(['兒童產品證書 CPC','12 歲以下兒童產品','製造商或進口商簽發，須經 CPSC 認可實驗室測試']);
+if(h('pay')&&!med&&!sw)M.us.push(['卡組織 L3','Visa、Mastercard、AmEx、Discover','各卡組織']);
+if(med||sw){M.cn.push(['NMPA',sw?'獨立軟體依風險分類':'醫療器械','第一類備案；第二、三類註冊（進口由國家藥監局審批）']);
+ if(h('net')||sw)M.cn.push(['網路安全註冊審查','2022 年修訂版指導原則','隨註冊申報審查']);}
+else M.cn.push(['CCC','是否在 2023 年目錄內','指定認證機構，或部分品項自我聲明','c']);
+if(rf)M.cn.push(['SRRC','無線電發射設備型號核准','工信部無線電管理機構',h('cell')?'':'c']);
+if(h('cell'))M.cn.push(['進網許可','接入公用電信網','工信部']);
+if(h('pay')&&!med&&!sw){M.cn.push(['金融科技產品認證','範圍含 POS 終端','國家認監委規則下的認證機構']);M.cn.push(['銀聯終端安全認證','銀聯卡受理','中國銀聯']);}
+if(med||sw){M.tw.push(['TFDA','第一等級登錄；第二、三等級查驗登記','衛福部食藥署']);
+ if(h('net')||sw)M.tw.push(['醫療器材網路安全指引','送審說明網路安全功能','食藥署行政指導文件']);}
+else if(h('cell'))M.tw.push(['BSMI 品目排除','屬電信終端設備者','安規與 EMC 改由 NCC 審驗']);
+else M.tw.push(['BSMI','商品檢驗，含 RoHS 含有標示','驗證登錄或型式認可逐批檢驗']);
+if(h('cell'))M.tw.push(['NCC 電信終端設備','含電氣安全、EMC','NCC 或其委託驗證機構']);
+if(h('sr')&&!sw)M.tw.push(['NCC 射頻器材','低功率射頻審驗','NCC 或其委託驗證機構']);
+if(h('pay')&&!med&&!sw)M.tw.push(['收單機構核准','依收單銀行要求','收單銀行','c']);
+return {s,o,p,z,M,sw};
+}
+
+function pills(id,obj,type,name,sel){
+$(id).innerHTML=Object.entries(obj).map(([k,v])=>'<label class="pill"><input type="'+type+'" name="'+name+'" value="'+k+'" id="'+name+'-'+k+'"'+(sel.includes(k)?' checked':'')+'>'+esc(type==='radio'?v[0]:v)+'</label>').join('');
+}
+function renderSel(){
+pills('#cats',CATS,'radio','cat',[S.cat]);pills('#feats',FEATS,'checkbox','feat',S.feat);pills('#mkts',MKTS,'checkbox','mkt',S.mkt);
+document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.querySelector('input').checked));
+const sw=S.cat==='samd',med=S.cat==='med';
+document.querySelectorAll('#feats .pill').forEach(p=>{const v=p.querySelector('input').value;p.classList.toggle('dim',(sw&&v!=='net')||(med&&v==='pay'));});
+const r=build(S.cat,S.feat);
+$('#core').innerHTML=card('var(--reg)',sw?'軟體與風險':'安規',r.s)+card('var(--reg)','其他測試',r.o)+card('var(--pay)','支付',r.p)+card('var(--sec)','資安',r.z);
+$('#mk').innerHTML=S.mkt.length?S.mkt.map(x=>card('var(--reg)',MKTS[x],r.M[x])).join(''):'<div class="muted">請至少選一個市場</div>';
+let rel='';
+if(S.feat.includes('pay')&&!sw&&!med)rel='pos';else if(med)rel=S.feat.includes('sr')||S.feat.includes('cell')?(S.feat.includes('bat')?'bp':'monitor'):'monitor';else if(sw)rel='samd';
+$('#relcase').innerHTML=rel?'<div class="hint"><span>這個組合有完整實例：<b>'+esc(CASES[rel].title)+'</b></span><a class="btn" href="#case-'+rel+'">看實例</a></div>':'';
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.name)return;
+if(t.name==='cat')S.cat=t.value;
+if(t.name==='feat')S.feat=[...document.querySelectorAll('input[name=feat]:checked')].map(x=>x.value);
+if(t.name==='mkt')S.mkt=[...document.querySelectorAll('input[name=mkt]:checked')].map(x=>x.value);
+renderSel();const el=document.getElementById(t.id);if(el)el.focus();});
+$('#reset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));renderSel();});
+function preset(p){S={cat:p.cat||S.cat,feat:p.feat||S.feat,mkt:p.mkt||S.mkt};location.hash='selector';renderSel();}
+
+const CASES={
+pos:{title:'刷卡機',sub:'插卡＋感應＋PIN 鍵盤，4G、Wi-Fi、藍牙，鋰電池，賣到四個市場',lead:'支付軌最重，資安軌正在變重：刷卡機在歐盟 CRA 被列為最高等級的「關鍵產品」。支付軌的關卡大多可由 Applus+ 承接。',preset:{cat:'ite',feat:['sr','cell','bat','pay','net'],mkt:['eu','us','cn','tw']},
+tracks:[{n:'支付軌',c:'var(--pay)',s:[['EMVCo L1','讀卡硬體：接觸＋感應','EMVCo 核准函','a'],['EMVCo L2','支付核心軟體（kernel），要裝在已過 L1 的硬體上測','EMVCo 核准函','a'],['PCI PTS POI','PIN 防竄改與加密；送測前硬體設計要定案','PCI 認可實驗室評估，PCI SSC 列入核准清單；Applus+ 上海、巴塞隆納皆為認可實驗室','a'],['卡組織 L3','L1、L2、PTS 都核准後，與收單銀行一起測','各卡組織；Applus+ 有 Visa、AmEx、Discover 功能測試認可','a']]},
+{n:'資安軌',c:'var(--sec)',s:[['資安風險評估','CRA 與 RED 共用基礎','製造商'],['RED 資安 EN 18031','2025/8 起適用，2027/12 由 CRA 取代','部分套用標準時需 NB（Applus+ 為 RED NB 0370）','a'],['CRA 關鍵產品','實體支付終端列為關鍵產品，2027/12 全面適用','歐盟資安認證；未強制前走 B+C 或 H 模組，皆需第三方','c'],['CRA 漏洞通報','2026/9/11 已生效，已上市產品也適用','製造商向主管機關通報']]},
+{n:'安規與法規軌',c:'var(--reg)',s:[['安規、EMC、射頻測試','IEC 62368-1；4G、Wi-Fi、NFC','ISO 17025 實驗室'],['歐盟 CE（RED）','含安規與 EMC','完整套用標準可自我宣告，否則需 NB','a'],['美國 FCC 認證','無線發射設備','TCB','a'],['中國與台灣','CCC、SRRC、進網許可；台灣 4G 刷卡機屬電信終端設備','各國主管機關或指定機構']]}],
+mk:{eu:[['德國、英國 Common Criteria','終端安全評估','Applus+ 提供 PCI 與 CC 一站式評估','a'],['其他國家本地支付方案','依國家而定','當地支付組織','c'],['RoHS、電池法規','有害物質；鋰電池','多數可自我宣告']],us:[['卡組織 L3','Visa、Mastercard、AmEx、Discover','各卡組織'],['NRTL 安規','商店屬工作場所，依 OSHA 要求','NRTL']],cn:[['金融科技產品認證','範圍含 POS 終端','國家認監委規則下的認證機構'],['銀聯終端安全認證','銀聯卡受理','中國銀聯'],['CCC','是否在 2023 年目錄內','指定認證機構或自我聲明','c']],tw:[['NCC 電信終端設備','含電氣安全、EMC；BSMI 品目排除電信終端設備','NCC 或其委託驗證機構'],['收單機構核准','監察院報告提及「非核准」刷卡機','收單銀行','c']]},
+notes:['PCI PTS 管刷卡機本身；PCI DSS 管商店或服務商的持卡人資料環境。刷卡機通過 PTS，不代表用它的商店符合 DSS。','CRA 關鍵產品需要第三方評估，但尚未查到 Applus+ 是否取得 CRA 公告機構資格，是值得向 Applus+ 確認的問題。','Mastercard、JCB 的 L3 功能測試，Applus+ 未列出認可，需另外安排。']},
+monitor:{title:'聯網病患監測器',sub:'醫院用多參數監測，Wi-Fi 連到中央站',lead:'這是三個醫療案例中最重的一個：監測生命徵象、可能造成立即危險，歐盟分級為 IIb，必須由公告機構審查；資安在美國是法定送審項目。',preset:{cat:'med',feat:['sr','net'],mkt:['eu','us','cn','tw']},
+tracks:[{n:'安規與性能',c:'var(--reg)',s:[['IEC 60601-1','醫療電氣設備基本安全','ISO 17025 實驗室；Applus+ 上海有主動醫療器材測試認可','a'],['IEC 60601-1-2','醫療器材 EMC',''],['IEC 60601-1-8','警報系統',''],['IEC 60601-2-49','多參數病患監測設備專用標準','']]},
+{n:'軟體與資安',c:'var(--sec)',s:[['IEC 62304','醫療軟體生命週期','製造商品質系統'],['IEC 81001-5-1','健康軟體資安開發流程','歐盟視為現行技術水準'],['威脅建模與滲透測試','驗證資安控制措施','第三方實驗室'],['SBOM 與漏洞處理','美國 524B 法定要求；台灣指引要求發現漏洞 15 天內發布通告','製造商']]},
+{n:'上市許可',c:'var(--pay)',s:[['歐盟 MDR IIb','監測生命徵象且變化可能造成立即危險','公告機構審查（Applus+ 為 MDR NB 2764、3121）','a'],['美國 FDA','依產品代碼判定，多數走 510(k)','FDA','c'],['中國 NMPA','第二或第三類註冊，附網路安全資料','國家藥監局'],['台灣 TFDA','查驗登記，附網路安全評估資料','食藥署']]}],
+mk:{eu:[['CE（RED）','Wi-Fi 無線部分','Applus+ 為 RED NB 0370','a'],['MDR 資安要求','Annex I 17.2、17.4；指引 MDCG 2019-16','併入 MDR 審查'],['CRA、RED 資安不適用','醫療器材由 MDR 管','']],us:[['FDA 524B 網路設備','含軟體、能以任何方式連網','送審須附 SBOM、上市後漏洞計畫'],['FCC 認證','無線發射設備','TCB','a']],cn:[['網路安全註冊審查','2022 年修訂版指導原則','隨註冊審查'],['SRRC','無線電型號核准','工信部','c']],tw:[['醫療器材網路安全指引','送審說明網路安全功能','食藥署'],['NCC 射頻器材','低功率射頻審驗','NCC 或其委託驗證機構']]},
+notes:['歐盟的醫療器材不適用 CRA，也不適用 RED 資安三項要求，資安改由 MDR Annex I 管，但無線部分仍要符合 RED 的安規、EMC 與頻譜要求。','美國 524B 自 2023/3/29 起生效，SBOM 是法定項目，不只是建議。']},
+bp:{title:'藍牙居家血壓計',sub:'居家使用，藍牙連手機 App 上傳數據',lead:'比監測器輕：歐盟多為 IIa、美國為第二級 510(k)。重點在居家用安規、量測準確度，以及藍牙與 App 帶進來的資安問題。',preset:{cat:'med',feat:['sr','bat','net'],mkt:['eu','us','cn','tw']},
+tracks:[{n:'安規與性能',c:'var(--reg)',s:[['IEC 60601-1、60601-1-2','基本安全與 EMC','Applus+ 上海有主動醫療器材測試認可','a'],['IEC 60601-1-11','居家醫療環境',''],['IEC 80601-2-30','自動非侵入式血壓計專用標準',''],['ISO 81060-2','臨床準確度驗證','臨床試驗']]},
+{n:'軟體與資安',c:'var(--sec)',s:[['IEC 62304','韌體與 App 軟體生命週期','製造商'],['藍牙配對與加密','防止未授權讀取或竄改數據',''],['App 與雲端','個資保護、更新機制',''],['是否屬 FDA 網路設備','FDA 將「以任何方式連網」納入判斷','製造商判定，送審說明','c']]},
+{n:'上市許可',c:'var(--pay)',s:[['歐盟 MDR IIa','電子血壓量測設備屬主動診斷設備','公告機構審查（Applus+ 為 MDR NB 2764、3121）','a'],['美國 FDA 第二級','21 CFR 870.1130，產品代碼 DXN，走 510(k)','FDA'],['中國 NMPA','註冊，分類需依目錄確認','國家藥監局','c'],['台灣 TFDA','查驗登記，等級需依分類分級確認','食藥署','c']]}],
+mk:{eu:[['CE（RED）','藍牙部分','Applus+ 為 RED NB 0370','a'],['歐盟電池法規、RoHS','若內建鋰電池','多數可自我宣告']],us:[['FCC 認證','藍牙發射','TCB','a']],cn:[['SRRC','藍牙短距設備是否需型號核准','工信部','c']],tw:[['NCC 射頻器材','低功率射頻審驗','NCC 或其委託驗證機構']]},
+notes:['MDR 的 IIa 就需要公告機構，不能自我宣告；只有一般第一級（非滅菌、無量測功能、非可重複使用手術器械）可以。','血壓計有「量測功能」，即使歸到較低等級，也常牽涉計量相關審查。']},
+samd:{title:'醫療軟體（SaMD）',sub:'手機 App 分析心律並提示異常，資料上雲',lead:'沒有硬體安規和無線認證，整個案件幾乎都是軟體生命週期與資安。歐盟分級由 MDR Rule 11 決定，且 Rule 11 正在修法提案中。',preset:{cat:'samd',feat:['net'],mkt:['eu','us','cn','tw']},
+tracks:[{n:'軟體與風險',c:'var(--reg)',s:[['IEC 62304','醫療軟體生命週期',''],['IEC 82304-1','健康軟體產品安全',''],['ISO 14971','風險管理',''],['IEC 62366-1','可用性工程','']]},
+{n:'資安',c:'var(--sec)',s:[['IEC 81001-5-1','資安開發流程','歐盟視為現行技術水準'],['威脅建模與滲透測試','App、API、雲端','第三方實驗室'],['SBOM','美國 524B 法定要求','製造商'],['上市後漏洞管理','美國、歐盟、台灣都要求','製造商']]},
+{n:'上市許可',c:'var(--pay)',s:[['歐盟 MDR Rule 11','提供診斷或治療決策資訊者為 IIa 起；監測生命徵象且可能立即危險為 IIb','公告機構審查（Applus+ 為 MDR NB 2764、3121）','a'],['美國 FDA','依風險走 510(k)、De Novo 或 PMA；部分低風險軟體可能不受管','FDA','c'],['中國 NMPA','獨立軟體第二、三類註冊，附網路安全資料','國家藥監局'],['台灣 TFDA','依分類分級查驗登記','食藥署']]}],
+mk:{eu:[['MDR 資安要求','Annex I 17.2、17.4；MDCG 2019-16',''],['Rule 11 修法提案','執委會 MDR 簡化提案擬調降軟體預設等級','尚未通過','c']],us:[['FDA 524B 網路設備','軟體＋可連網','送審須附 SBOM']],cn:[['網路安全註冊審查','適用第二、三類獨立軟體','隨註冊審查']],tw:[['網路安全指引與問答集','含行動醫療上市前審查網路安全問答集','食藥署']]},
+notes:['App 本身不需 FCC、NCC 等無線認證，那是手機廠的事；但 App 連的穿戴裝置若是醫療器材，要另案處理。','歐盟 MDR 的資安要求在 Annex I 17.2（依現行技術水準開發）與 17.4（IT 安全的最低要求）。']}
+};
+const CASEORDER=['pos','monitor','bp','samd'];
+$('#caselist').innerHTML=CASEORDER.map(id=>'<button class="case-card" data-case="'+id+'"><b>'+esc(CASES[id].title)+'</b><span>'+esc(CASES[id].sub)+'</span></button>').join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b){location.hash='case-'+b.dataset.case;}const p=e.target.closest('[data-preset]');if(p){preset(CASES[p.dataset.preset].preset);}});
+
+function renderCase(id){const c=CASES[id];
+const st=x=>'<div class="st"><span class="n">'+x.i+'</span><div><span class="t1" style="font-weight:500">'+esc(x[0])+'</span>'+flag(x[3])+'<span class="t2" style="display:block;color:var(--muted)">'+esc(x[1])+'</span>'+(x[2]?'<span style="display:block;font-size:13px;color:var(--pay)">'+esc(x[2])+'</span>':'')+'</div></div>';
+$('#casebody').innerHTML='<div class="tabs">'+CASEORDER.map(k=>'<a class="btn'+(k===id?' pri':'')+'" href="#case-'+k+'">'+esc(CASES[k].title)+'</a>').join('')+'</div>'+
+'<h2>'+esc(c.title)+'</h2><p class="muted">'+esc(c.sub)+'</p><p class="lede" style="color:var(--ink);font-size:17px;max-width:75ch">'+esc(c.lead)+'</p>'+
+'<div class="row"><button class="btn" data-preset="'+id+'">在選擇器中套用此組合</button></div>'+
+'<p class="lab">三條軌道可同時進行，編號是軌道內的先後順序</p><div class="tracks">'+c.tracks.map(t=>'<div class="trk" style="border-top-color:'+t.c+'"><h3>'+esc(t.n)+'</h3>'+t.s.map((x,i)=>{x.i=i+1;return st(x);}).join('')+'</div>').join('')+'</div>'+
+'<p class="lab">各市場再加掛的項目</p><div class="grid">'+Object.keys(MKTS).map(m=>card('var(--reg)',MKTS[m],c.mk[m]||[])).join('')+'</div>'+
+'<div class="notes"><h3>注意事項</h3><ul>'+c.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div>';
+}
+
+const MM=[
+{t:'測什麼',side:'L',c:'var(--reg)',l:[['安規 IEC','依產品類別選一個主標準：資訊設備用 IEC 62368-1、家電用 IEC 60335、醫療電子用 IEC 60601-1。',{p:{cat:'ite'}}],['EMC 電磁相容','確認產品不干擾別人、也不被干擾，幾乎所有電子產品都要做；醫療器材依 IEC 60601-1-2。',{p:{}}],['無線與行動網路','有發射功能就要做射頻測試並取得各國無線核准。4G、5G 在中國另需進網許可，在台灣屬電信終端設備，改由 NCC 審安規與 EMC。',{p:{feat:['sr','cell']}}],['電池與 RoHS','鋰電池要做 IEC 62133 與 UN 38.3；歐盟另有電池法規 2023/1542 與 RoHS，多數可自我宣告。',{p:{feat:['bat']}}],['支付 EMVCo · PCI','刷卡機的支付功能測試（EMVCo L1、L2、卡組織 L3）與支付安全（PCI PTS POI）。',{c:'pos'}],['產品資安','歐盟一般聯網產品看 CRA 與 RED 資安；醫療器材改由 MDR 管；美國醫療器材看 FDA 524B。',{p:{feat:['net']}}]]},
+{t:'上市後',side:'L',c:'var(--reg)',l:[['工廠檢查','CCC、NRTL 等第三方認證會到工廠追蹤，確認量產品和送測樣品一致。'],['市場監督抽查','主管機關從市場抽樣檢驗，例如台灣標準局與歐盟各國市場監督機關。'],['CRA 漏洞通報','2026 年 9 月 11 日起，在歐盟販售的聯網產品發現被實際利用的漏洞要通報，已上市的產品也適用。'],['重大修改要重評','CRA 規定重大修改後要重新評估；改電路或改核心軟體，支付與安規也常要重測。'],['證書到期更新','例如台灣 BSMI 驗證登錄證書效期 3 年；EMVCo 核准函也有更新日期。']]},
+{t:'誰來做',side:'R',c:'var(--pay)',l:[['實驗室 ISO 17025','負責測試、出報告，本身不發標章。'],['公告機構 NB · 歐盟','歐盟授權的第三方，只在法規要求時介入，例如 MDR IIa 以上、RED 未完整套用標準。Applus+ 為 RED 的 0370 及 MDR 的 2764、3121。'],['TCB · 美國 FCC','FCC 認可的認證機構，替無線發射設備發證。Applus+ 為 TCB。'],['NCB · CB 體系','國際安規互認，一份 CB 報告可轉換多數會員國證書。'],['指定認證或驗證機構','例如中國 CCC 指定認證機構、台灣 NCC 委託的驗證機構。'],['主管機關核准','例如中國工信部的進網許可與 SRRC，以及各國醫療器材主管機關。']]},
+{t:'怎麼證明',side:'R',c:'var(--sec)',l:[['自我宣告 DoC','製造商自己依標準測試並簽署聲明；歐盟低電壓指令、RoHS 只有這種方式。'],['第三方證書','由公告機構、TCB 或指定機構審查後發證，高風險產品才需要。'],['技術文件','測試報告、設計資料、風險評估等，主管機關可隨時要求調閱。'],['標章與標示','CE、FCC ID、CCC、BSMI 等；台灣 BSMI 另要求 RoHS 含有標示。'],['當地責任方','非歐盟製造商要有授權代表或進口商；美國 FCC 自我宣告的責任方須在美國。']]},
+{t:'賣到哪',side:'R',c:'var(--reg)',l:[['歐盟 CE','CE 底下包含 LVD、EMC、RED、RoHS、MDR 等，依產品組合適用。',{p:{mkt:['eu']}}],['美國 FCC · NRTL','FCC 管電磁與無線；NRTL 管工作場所用品的安規；醫療器材另看 FDA。',{p:{mkt:['us']}}],['中國 CCC · SRRC','CCC 管目錄內產品；SRRC 管無線電；行動網路另需進網許可。',{p:{mkt:['cn']}}],['台灣 BSMI · NCC','BSMI 管應施檢驗商品；NCC 管射頻器材與電信終端設備。',{p:{mkt:['tw']}}]]}];
+function drawMM(){
+const L=MM.filter(b=>b.side==='L'),R=MM.filter(b=>b.side==='R');
+const hOf=bs=>bs.reduce((a,b)=>a+b.l.length*34-6,0)+20*(bs.length-1);
+const H=Math.max(hOf(L),hOf(R))+80,cy=H/2;let out='',lines='';
+const side=(bs,isL)=>{let y=cy-hOf(bs)/2;bs.forEach((b,bi)=>{const top=y,bot=y+b.l.length*34-6,my=(top+bot)/2;
+ const bx=isL?175:410,lx=isL?35:520,cx=isL?285:395,be=isL?270:410,bo=isL?175:505,le=isL?160:520;
+ lines+='<path class="mm-line" d="M'+cx+' '+cy+' C '+(cx+(isL?-8:8))+' '+cy+', '+(cx+(isL?-8:8))+' '+my+', '+be+' '+my+'"/>';
+ out+='<g class="mm-b"><rect x="'+bx+'" y="'+(my-20)+'" width="95" height="40" rx="6" style="stroke:'+b.c+'"/><text x="'+(bx+47.5)+'" y="'+my+'" text-anchor="middle" dominant-baseline="central">'+esc(b.t)+'</text></g>';
+ b.l.forEach((lf,i)=>{const ly=top+i*34,lm=ly+14;
+  lines+='<path class="mm-line" d="M'+bo+' '+my+' C '+(bo+(isL?-8:8))+' '+my+', '+(bo+(isL?-8:8))+' '+lm+', '+le+' '+lm+'"/>';
+  out+='<g class="mm-l" tabindex="0" role="button" data-b="'+MM.indexOf(b)+'" data-i="'+i+'" aria-label="'+esc(lf[0])+'"><rect x="'+lx+'" y="'+ly+'" width="125" height="28" rx="4"/><text x="'+(lx+62.5)+'" y="'+lm+'" text-anchor="middle" dominant-baseline="central">'+esc(lf[0])+'</text></g>';});
+ y=bot+20;});};
+side(L,true);side(R,false);
+out+='<g class="mm-c"><rect x="285" y="'+(cy-24)+'" width="110" height="48" rx="8"/><text x="340" y="'+cy+'" text-anchor="middle" dominant-baseline="central">產品上市認證</text></g>';
+const s=$('#mm');s.setAttribute('viewBox','0 0 680 '+H);s.innerHTML=lines+out;
+}
+let selLeaf=null;
+function showLeaf(b,i){const lf=MM[b].l[i];selLeaf=b+'-'+i;
+document.querySelectorAll('.mm-l').forEach(g=>g.classList.toggle('on',g.dataset.b+'-'+g.dataset.i===selLeaf));
+const a=lf[2];let act='';
+if(a&&a.c)act='<a class="btn pri" href="#case-'+a.c+'">看'+esc(CASES[a.c].title)+'實例</a>';
+else if(a&&a.p)act='<button class="btn pri" id="goSel">在選擇器中查看</button>';
+$('#panel').innerHTML='<div class="k">'+esc(MM[b].t)+'</div><h3 style="font-size:20px">'+esc(lf[0])+'</h3><p>'+esc(lf[1])+'</p>'+act;
+const g=$('#goSel');if(g)g.addEventListener('click',()=>preset(a.p));}
+function intro(){$('#panel').innerHTML='<div class="k">怎麼看這張圖</div><h3 style="font-size:20px">五個問題拆解整套認證</h3><p>判斷順序：先問<b>賣到哪</b>，再依產品類別和功能決定<b>測什麼</b>，接著依風險決定<b>怎麼證明</b>（自我宣告或第三方），需要第三方才去找<b>誰來做</b>，最後別忘了<b>上市後</b>的義務。</p><p class="muted">點任何一格看說明，有些格子可以直接帶到選擇器或實例。</p>';}
+$('#mm').addEventListener('click',e=>{const g=e.target.closest('.mm-l');if(g)showLeaf(+g.dataset.b,+g.dataset.i);});
+$('#mm').addEventListener('keydown',e=>{const g=e.target.closest('.mm-l');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showLeaf(+g.dataset.b,+g.dataset.i);}});
+
+const SRC=[['CRA（EU）2024/2847','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R2847'],['CRA 實施規則 2025/2392（關鍵產品技術說明）','https://eur-lex.europa.eu/eli/reg_impl/2025/2392/oj/eng'],['RED 2014/53/EU','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32014L0053'],['RED 資安授權法規 2022/30（醫療器材排除）','https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27'],['廢止 2022/30 的授權法規 2026/339','https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng'],['歐盟電池法規 2023/1542','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542'],['LVD 2014/35/EU（無公告機構程序）','https://www.legislation.gov.uk/eudr/2014/35/introduction/data.xht'],['機械指令第 12 條','https://www.legislation.gov.uk/eudr/2006/42/article/12/data.xht'],['玩具安全指令第 19 條','https://www.legislation.gov.uk/eudr/2009/48/article/19/data.htm'],['MDR 第一級與公告機構（執委會）','https://health.ec.europa.eu/document/download/0f868301-8580-48e8-afa1-79aae839188e_en'],['MDCG 2019-11 軟體分類','https://health.ec.europa.eu/system/files/2020-09/md_mdcg_2019_11_guidance_en_0.pdf'],['MDCG 2019-16 醫療器材資安','https://ec.europa.eu/docsroom/documents/41863'],['FCC 設備授權程序','https://www.fcc.gov/general/equipment-authorization-procedures'],['OSHA NRTL 常見問題','https://www.osha.gov/nationally-recognized-testing-laboratory-program/frequently-asked-questions'],['CPSC 兒童產品證書','https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Childrens-Product-Certificate'],['FDA 醫療器材法規概覽','https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/overview-device-regulation'],['FDA 524B 常見問題','https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity-medical-devices-frequently-asked-questions-faqs'],['21 CFR 870.1130 非侵入式血壓量測','https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-870/subpart-B/section-870.1130'],['中國電信設備進網管理辦法','https://www.gov.cn/zhengce/2022-08/23/content_5722718.htm'],['CCC 目錄描述與界定表 2023 年修訂（香港工貿署轉載）','https://www.tid.gov.hk/english/aboutus/tradecircular/cic/asia/2023/files/ci2023659a.pdf'],['金融科技產品認證規則 CNCA-CPTP-001','https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202202/W020220226861190307523.doc'],['醫療器械監督管理條例','https://www.gov.cn/gongbao/content/2021/content_5595920.htm'],['標準局：驗證登錄證書效期 3 年','https://www.bsmi.gov.tw/wSite/public/Attachment/f1735873704979.pdf'],['標準局：應施檢驗品目排除電信終端設備','https://www.bsmi.gov.tw/wSite/public/Data/f1635986935725.pdf'],['電信終端設備驗證機構（全國法規資料庫）','https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060138'],['醫療器材分類分級管理辦法','https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030120'],['食藥署：適用於製造業者之醫療器材網路安全指引','https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637557258831393367&type=1'],['監察院：非核准境外刷卡機調查報告','https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/3194'],['PCI SSC 認可實驗室名單','https://www.pcisecuritystandards.org/assessors_and_solutions/pci_recognized_laboratories'],['Applus+ PCI PTS 安全評估','https://www.appluslaboratories.com/global/en/what-we-do/service-sheet/pci-pts-security-evaluations'],['Applus+ 支付系統與 eID','https://appluslaboratories.com/global/en/what-we-do/industries/payment-systems-and-eid'],['Applus+ 中國 CE 認證（公告機構編號）','https://www.appluslaboratories.cn/cn/zh/what-we-do/services/ce-marking'],['Applus+ 上海認可清單','https://www.appluslaboratories.cn/cn/zh/about-us/accreditations-and-approvals-new?siteFilter=China%2C+Shanghai']];
+$('#srclist').innerHTML=SRC.map(s=>'<li><a href="'+esc(s[1])+'">'+esc(s[0])+'</a></li>').join('');
+
+function route(){let h=(location.hash||'#overview').slice(1);
+if(!['overview','selector'].includes(h)&&!(h.startsWith('case-')&&CASES[h.slice(5)]))h='overview';
+$('#v-overview').hidden=h!=='overview';$('#v-selector').hidden=h!=='selector';$('#v-case').hidden=!h.startsWith('case-');
+if(h.startsWith('case-'))renderCase(h.slice(5));
+if(h==='selector')renderSel();
+document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0});});
+drawMM();intro();renderSel();route();
+}
+</script>
+</body>
+</html>
